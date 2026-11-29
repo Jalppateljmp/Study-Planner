@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DraftDesk // Interactive Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blueprint-wrapper">
+    <header class="desk-header">
+      <div class="brand-block">
+        <span class="spec-tag">REV 2.6 // STUDY LOG</span>
+        <h1>DraftDesk <span class="accent-slash">/</span> Planner</h1>
+      </div>
+      
+    </header>
+
+    <section class="telemetry-bar" aria-label="Study Progress Summary">
+      <div class="metric-box">
+        <span class="metric-label">TOTAL MODULES</span>
+        <span class="metric-value" id="totalCount">0</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">PENDING</span>
+        <span class="metric-value pending-text" id="pendingCount">0</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">COMPLETED</span>
+        <span class="metric-value done-text" id="completedCount">0</span>
+      </div>
+      <div class="progress-track-container">
+        <div class="progress-header">
+          <span>COMPLETION RATIO</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-rail">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- Left Column: Task Drafting Form -->
+      <aside class="drafting-panel">
+        <h2 id="formHeading">NEW TASK ENTRY</h2>
+        <form id="taskForm" autocomplete="off">
+          <input type="hidden" id="editTaskId" />
+
+          <div class="field-group">
+            <label for="taskTitle">TASK OBJECTIVE *</label>
+            <input
+              type="text"
+              id="taskTitle"
+              placeholder="e.g., Build JSON fetch module..."
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="taskSubject">COURSE / SUBJECT CODE *</label>
+            <input
+              type="text"
+              id="taskSubject"
+              placeholder="e.g., ITUS102-WTF" required
+            />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="taskPriority">PRIORITY LEVEL</label>
+              <select id="taskPriority">
+                <option value="High">High (Critical)</option>
+                <option value="Medium" selected>Medium (Standard)</option>
+                <option value="Low">Low (Buffer)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="taskDueDate">TARGET DATE *</label>
+              <input type="date" id="taskDueDate" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submitBtn">
+              + PIN TO BOARD
+            </button>
+            <button type="button" class="btn-secondary hidden" id="cancelEditBtn">
+              CANCEL EDIT
+            </button>
+          </div>
+        </form>
+
+        <div class="utility-footer">
+          <button type="button" class="btn-link" id="resetJsonBtn">
+            ↻ Reload Default Queue List
+          </button>
+        </div>
+      </aside>
+
+      <section class="board-panel">
+        <div class="board-toolbar">
+          <h2>ACTIVE STUDY QUEUE</h2>
+          <div class="filter-tabs" role="group" aria-label="Filter Tasks">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="pending">PENDING</button>
+            <button class="filter-btn" data-filter="completed">COMPLETED</button>
+          </div>
+        </div>
+
+        <div id="taskListContainer" class="task-stack">
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

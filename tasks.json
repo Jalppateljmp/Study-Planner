@@ -1,0 +1,26 @@
+[
+  {
+    "id": "tsk-101",
+    "title": "Complete DOM Manipulation & Event Bubbling Lab",
+    "subject": "ITUS102 - Web Tech Foundation",
+    "priority": "High",
+    "dueDate": "2026-11-22",
+    "completed": false
+  },
+  {
+    "id": "tsk-102",
+    "title": "Revise Vector Calculus & Mechanics Formula Sheet",
+    "subject": "FTUC101 - Math & Physics",
+    "priority": "Medium",
+    "dueDate": "2026-11-24",
+    "completed": false
+  },
+  {
+    "id": "tsk-103",
+    "title": "Push Static Portfolio Repository to GitHub Pages",
+    "subject": "Personal Dev",
+    "priority": "Low",
+    "dueDate": "2026-11-18",
+    "completed": true
+  }
+]
