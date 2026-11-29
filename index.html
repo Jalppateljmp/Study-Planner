@@ -8,6 +8,7 @@
 </head>
 <body>
   <div class="blueprint-wrapper">
+    <!-- Top Architectural Header -->
     <header class="desk-header">
       <div class="brand-block">
         <span class="spec-tag">REV 2.6 // STUDY LOG</span>
@@ -16,6 +17,7 @@
       
     </header>
 
+    <!-- Live Telemetry / Progress Strip -->
     <section class="telemetry-bar" aria-label="Study Progress Summary">
       <div class="metric-box">
         <span class="metric-label">TOTAL MODULES</span>
@@ -40,6 +42,7 @@
       </div>
     </section>
 
+    <!-- Main Workspace Grid -->
     <main class="workspace-grid">
       <!-- Left Column: Task Drafting Form -->
       <aside class="drafting-panel">
@@ -99,6 +102,7 @@
         </div>
       </aside>
 
+      <!-- Right Column: Task Board & Filters -->
       <section class="board-panel">
         <div class="board-toolbar">
           <h2>ACTIVE STUDY QUEUE</h2>
@@ -110,6 +114,7 @@
         </div>
 
         <div id="taskListContainer" class="task-stack">
+          <!-- Tasks injected dynamically via script.js -->
         </div>
       </section>
     </main>
